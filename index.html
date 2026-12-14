@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ cá nhân - Vũ Đức Hiếu</title>
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="profile-name">Vũ Đức Hiếu</h1>
+    <p class="profile-role">Sinh viên Đại học Phenikaa · Học viên dev tại Codestar</p>
+
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link" href="#gioi-thieu">Giới thiệu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#so-thich">Sở thích</a></li>
+        <li class="nav-item"><a class="nav-link" href="#hoc-van">Học vấn</a></li>
+        <li class="nav-item"><a class="nav-link" href="#lien-he">Liên hệ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="profile-main">
+    <section id="gioi-thieu" class="section-about">
+      <h2 class="section-title">Giới thiệu</h2>
+      <img
+        class="profile-avatar"
+        src="https://placehold.co/240x240"
+        alt="Ảnh đại diện"
+        width="240"
+        height="240"
+      >
+      <p class="about-text">
+        Tôi là Vũ Đức Hiếu, hiện là sinh viên Đại học Phenikaa và đang là học viên dev tại Codestar.
+      </p>
+    </section>
+
+    <section id="so-thich" class="section-hobbies">
+      <h2 class="section-title">Sở thích</h2>
+      <ul class="hobby-list">
+        <li class="hobby-item">Xem phim</li>
+        <li class="hobby-item">Chơi game</li>
+      </ul>
+    </section>
+
+    <section id="hoc-van" class="section-education">
+      <h2 class="section-title">Học vấn &amp; Đào tạo</h2>
+      <table class="education-table">
+        <thead>
+          <tr>
+            <th scope="col">Đơn vị</th>
+            <th scope="col">Vai trò</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Đại học Phenikaa</td>
+            <td>Sinh viên</td>
+          </tr>
+          <tr>
+            <td>Codestar</td>
+            <td>Học viên dev</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="lien-he" class="section-contact">
+      <h2 class="section-title">Liên hệ</h2>
+      <p class="contact-links">
+        GitHub:
+        <a class="social-link" href="https://github.com/MinatoPeko">MinatoPeko (Minato Peko)</a>
+      </p>
+
+      <form class="contact-form" action="#" method="post">
+        <div class="form-group">
+          <label class="form-label" for="sender-name">Họ và tên</label>
+          <input class="form-input" id="sender-name" name="name" type="text" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sender-email">Email</label>
+          <input class="form-input" id="sender-email" name="email" type="email" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sender-message">Lời nhắn</label>
+          <textarea class="form-textarea" id="sender-message" name="message" rows="4" required></textarea>
+        </div>
+
+        <button class="form-submit" type="submit">Gửi liên hệ</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">
+      &copy; 2026·
+      <a class="footer-link" href="https://github.com/MinatoPeko">GitHub</a>
+    </p>
+  </footer>
+</body>
+</html>

@@ -25,10 +25,10 @@
       <h2 class="section-title">Giới thiệu</h2>
       <img
         class="profile-avatar"
-        src="https://placehold.co/240x240"
+        src="avatar-placeholder.svg"
         alt="Ảnh đại diện"
-        width="240"
-        height="240"
+        width="80"
+        height="80"
       >
       <p class="about-text">
         Tôi là Vũ Đức Hiếu, hiện là sinh viên Đại học Phenikaa và đang là học viên dev tại Codestar.
@@ -45,7 +45,7 @@
 
     <section id="hoc-van" class="section-education">
       <h2 class="section-title">Học vấn &amp; Đào tạo</h2>
-      <table class="education-table">
+      <table class="education-table" border="1">
         <thead>
           <tr>
             <th scope="col">Đơn vị</th>
@@ -73,20 +73,20 @@
       </p>
 
       <form class="contact-form" action="#" method="post">
-        <div class="form-group">
-          <label class="form-label" for="sender-name">Họ và tên</label>
+        <p class="form-group">
+          <label class="form-label" for="sender-name">Họ và tên</label><br>
           <input class="form-input" id="sender-name" name="name" type="text" required>
-        </div>
+        </p>
 
-        <div class="form-group">
-          <label class="form-label" for="sender-email">Email</label>
+        <p class="form-group">
+          <label class="form-label" for="sender-email">Email</label><br>
           <input class="form-input" id="sender-email" name="email" type="email" required>
-        </div>
+        </p>
 
-        <div class="form-group">
-          <label class="form-label" for="sender-message">Lời nhắn</label>
+        <p class="form-group">
+          <label class="form-label" for="sender-message">Lời nhắn</label><br>
           <textarea class="form-textarea" id="sender-message" name="message" rows="4" required></textarea>
-        </div>
+        </p>
 
         <button class="form-submit" type="submit">Gửi liên hệ</button>
       </form>

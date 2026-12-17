@@ -4,38 +4,90 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hồ sơ cá nhân - Vũ Đức Hiếu</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-    <h1 class="profile-name">Vũ Đức Hiếu</h1>
-    <p class="profile-role">Sinh viên Đại học Phenikaa · Học viên dev tại Codestar</p>
+    <div class="container">
+      <div class="header-top">
+        <a class="brand-mark" href="#gioi-thieu">MinatoPeko</a>
 
-    <nav class="main-nav" aria-label="Điều hướng chính">
-      <ul class="nav-list">
-        <li class="nav-item"><a class="nav-link" href="#gioi-thieu">Giới thiệu</a></li>
-        <li class="nav-item"><a class="nav-link" href="#so-thich">Sở thích</a></li>
-        <li class="nav-item"><a class="nav-link" href="#hoc-van">Học vấn</a></li>
-        <li class="nav-item"><a class="nav-link" href="#lien-he">Liên hệ</a></li>
-      </ul>
-    </nav>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <ul class="nav-list">
+            <li class="nav-item"><a class="nav-link" href="#gioi-thieu">Giới thiệu</a></li>
+            <li class="nav-item"><a class="nav-link" href="#du-an">Dự án</a></li>
+            <li class="nav-item"><a class="nav-link" href="#so-thich">Sở thích</a></li>
+            <li class="nav-item"><a class="nav-link" href="#hoc-van">Học vấn</a></li>
+            <li class="nav-item"><a class="nav-link" href="#lien-he">Liên hệ</a></li>
+          </ul>
+        </nav>
+
+        <div class="theme-switch">
+          <input class="theme-toggle-input" id="theme-toggle" type="checkbox" aria-label="Đổi chế độ sáng tối">
+          <label class="theme-toggle-btn" for="theme-toggle">Sáng / Tối</label>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="profile-name">
+          Vũ Đức Hiếu
+          <span class="hero-wave" aria-hidden="true">👋</span>
+        </h1>
+        <p class="profile-role">Sinh viên Đại học Phenikaa · Học viên dev tại Codestar</p>
+      </div>
+    </div>
   </header>
 
-  <main class="profile-main">
-    <section id="gioi-thieu" class="section-about">
+  <main class="profile-main container">
+    <section id="gioi-thieu" class="section-card section-about">
       <h2 class="section-title">Giới thiệu</h2>
-      <img
-        class="profile-avatar"
-        src="avatar-placeholder.svg"
-        alt="Ảnh đại diện"
-        width="80"
-        height="80"
-      >
-      <p class="about-text">
-        Tôi là Vũ Đức Hiếu, hiện là sinh viên Đại học Phenikaa và đang là học viên dev tại Codestar.
-      </p>
+      <div class="about-content">
+        <img
+          class="profile-avatar"
+          src="avatar-placeholder.svg"
+          alt="Ảnh đại diện"
+          width="80"
+          height="80"
+        >
+        <p class="about-text">
+          Tôi là Vũ Đức Hiếu, hiện là sinh viên Đại học Phenikaa và đang là học viên dev tại Codestar.
+        </p>
+      </div>
     </section>
 
-    <section id="so-thich" class="section-hobbies">
+    <section id="du-an" class="section-card section-projects">
+      <h2 class="section-title">Dự án của tôi</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <h3 class="project-title">Trang hồ sơ cá nhân</h3>
+          <p class="project-desc">
+            Website giới thiệu bản thân xây dựng từ HTML5 ngữ nghĩa, tối ưu hiển thị trên mọi kích thước màn hình.
+          </p>
+          <span class="project-tag">HTML5 · CSS3</span>
+          <a class="project-link" href="https://github.com/MinatoPeko/ho-so-ca-nhan">Xem mã nguồn</a>
+        </article>
+
+        <article class="project-card">
+          <h3 class="project-title">Giao diện Landing Page</h3>
+          <p class="project-desc">
+            Thực hành dựng bố cục hiện đại bằng Flexbox, CSS Grid và hệ thống biến màu linh hoạt Sáng/Tối.
+          </p>
+          <span class="project-tag">Flexbox · Grid</span>
+          <a class="project-link" href="https://github.com/MinatoPeko">Xem GitHub</a>
+        </article>
+
+        <article class="project-card">
+          <h3 class="project-title">Biểu mẫu &amp; Bảng dữ liệu</h3>
+          <p class="project-desc">
+            Thiết kế form liên hệ đầy đủ nhãn truy cập bàn phím và bảng học vấn gọn gàng, dễ đọc.
+          </p>
+          <span class="project-tag">UI · A11y</span>
+          <a class="project-link" href="#lien-he">Dùng thử bên dưới</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="so-thich" class="section-card section-hobbies">
       <h2 class="section-title">Sở thích</h2>
       <ul class="hobby-list">
         <li class="hobby-item">Xem phim</li>
@@ -43,9 +95,9 @@
       </ul>
     </section>
 
-    <section id="hoc-van" class="section-education">
+    <section id="hoc-van" class="section-card section-education">
       <h2 class="section-title">Học vấn &amp; Đào tạo</h2>
-      <table class="education-table" border="1">
+      <table class="education-table">
         <thead>
           <tr>
             <th scope="col">Đơn vị</th>
@@ -65,7 +117,7 @@
       </table>
     </section>
 
-    <section id="lien-he" class="section-contact">
+    <section id="lien-he" class="section-card section-contact">
       <h2 class="section-title">Liên hệ</h2>
       <p class="contact-links">
         GitHub:
@@ -74,17 +126,17 @@
 
       <form class="contact-form" action="#" method="post">
         <p class="form-group">
-          <label class="form-label" for="sender-name">Họ và tên</label><br>
+          <label class="form-label" for="sender-name">Họ và tên</label>
           <input class="form-input" id="sender-name" name="name" type="text" required>
         </p>
 
         <p class="form-group">
-          <label class="form-label" for="sender-email">Email</label><br>
+          <label class="form-label" for="sender-email">Email</label>
           <input class="form-input" id="sender-email" name="email" type="email" required>
         </p>
 
         <p class="form-group">
-          <label class="form-label" for="sender-message">Lời nhắn</label><br>
+          <label class="form-label" for="sender-message">Lời nhắn</label>
           <textarea class="form-textarea" id="sender-message" name="message" rows="4" required></textarea>
         </p>
 
@@ -94,10 +146,12 @@
   </main>
 
   <footer class="site-footer">
-    <p class="footer-text">
-      &copy; 2026·
-      <a class="footer-link" href="https://github.com/MinatoPeko">GitHub</a>
-    </p>
+    <div class="container">
+      <p class="footer-text">
+        &copy; 2026 Vũ Đức Hiếu ·
+        <a class="footer-link" href="https://github.com/MinatoPeko">GitHub</a>
+      </p>
+    </div>
   </footer>
 </body>
 </html>

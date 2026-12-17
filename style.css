@@ -1,0 +1,518 @@
+/* ==========================================================================
+   1. CSS Variables (Màu sắc & Khoảng cách)
+   ========================================================================== */
+:root {
+  /* Màu nền & chữ - Chế độ sáng (Trắng & Xanh dương) */
+  --color-bg: #f4f8ff;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #eff6ff;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-border: #dbeafe;
+
+  /* Màu điểm nhấn & Hero Gradient */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-hero-start: #1d4ed8;
+  --color-hero-end: #0284c7;
+  --color-on-hero: #ffffff;
+  --color-on-hero-muted: #dbeafe;
+  --color-on-primary: #ffffff;
+  --color-nav-bg: rgba(255, 255, 255, 0.16);
+  --color-nav-hover: rgba(255, 255, 255, 0.28);
+
+  /* Đổ bóng */
+  --shadow-card: 0 2px 10px rgba(37, 99, 235, 0.08);
+  --shadow-hover: 0 10px 24px rgba(37, 99, 235, 0.16);
+
+  /* Khoảng cách & Bo góc */
+  --space-xs: 0.5rem;   /* 8px */
+  --space-sm: 0.75rem;  /* 12px */
+  --space-md: 1rem;     /* 16px */
+  --space-lg: 1.5rem;   /* 24px */
+  --space-xl: 2.25rem;  /* 36px */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --container-width: 1000px;
+}
+
+/* Chế độ tối - Đổi thuần giá trị biến */
+@media (prefers-color-scheme: light) {
+  :root:has(#theme-toggle:checked) {
+    --color-bg: #0b1120;
+    --color-surface: #111a2e;
+    --color-surface-subtle: #172554;
+    --color-text: #f1f5f9;
+    --color-text-muted: #cbd5e1;
+    --color-border: #1e3a8a;
+
+    --color-primary: #60a5fa;
+    --color-primary-hover: #93c5fd;
+    --color-hero-start: #0f172a;
+    --color-hero-end: #1e3a8a;
+    --color-on-hero: #f8fafc;
+    --color-on-hero-muted: #bfdbfe;
+    --color-on-primary: #0b1120;
+    --color-nav-bg: rgba(255, 255, 255, 0.1);
+    --color-nav-hover: rgba(255, 255, 255, 0.22);
+
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.4);
+    --shadow-hover: 0 10px 26px rgba(37, 99, 235, 0.28);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(#theme-toggle:checked)) {
+    --color-bg: #0b1120;
+    --color-surface: #111a2e;
+    --color-surface-subtle: #172554;
+    --color-text: #f1f5f9;
+    --color-text-muted: #cbd5e1;
+    --color-border: #1e3a8a;
+
+    --color-primary: #60a5fa;
+    --color-primary-hover: #93c5fd;
+    --color-hero-start: #0f172a;
+    --color-hero-end: #1e3a8a;
+    --color-on-hero: #f8fafc;
+    --color-on-hero-muted: #bfdbfe;
+    --color-on-primary: #0b1120;
+    --color-nav-bg: rgba(255, 255, 255, 0.1);
+    --color-nav-hover: rgba(255, 255, 255, 0.22);
+
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.4);
+    --shadow-hover: 0 10px 26px rgba(37, 99, 235, 0.28);
+  }
+}
+
+/* ==========================================================================
+   2. Reset & Typography
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   3. Layout chung (Mobile-first: chuẩn đẹp ở 375px)
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+/* ==========================================================================
+   4. Header Hero Gradient & Navbar Flex
+   ========================================================================== */
+.site-header {
+  background: linear-gradient(135deg, var(--color-hero-start), var(--color-hero-end));
+  color: var(--color-on-hero);
+  padding-block: var(--space-lg) var(--space-xl);
+}
+
+.header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.brand-mark {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--color-on-hero);
+}
+
+.brand-mark:hover {
+  text-decoration: none;
+}
+
+.main-nav {
+  order: 3;
+  width: 100%;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 0.4rem var(--space-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-nav-bg);
+  color: var(--color-on-hero);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--color-nav-hover);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* Nút chuyển chế độ Sáng / Tối thuần CSS */
+.theme-switch {
+  position: relative;
+}
+
+.theme-toggle-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.theme-toggle-btn {
+  display: inline-block;
+  cursor: pointer;
+  padding: 0.4rem var(--space-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: var(--color-nav-bg);
+  color: var(--color-on-hero);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--color-nav-hover);
+}
+
+.theme-toggle-input:focus-visible + .theme-toggle-btn {
+  outline: 2px solid var(--color-on-hero);
+  outline-offset: 2px;
+}
+
+.hero-content {
+  margin-top: var(--space-lg);
+}
+
+.profile-name {
+  font-size: 1.875rem;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.profile-role {
+  margin-top: var(--space-xs);
+  color: var(--color-on-hero-muted);
+  font-size: 1rem;
+}
+
+/* Biểu tượng nhún nhẹ bằng @keyframes */
+.hero-wave {
+  display: inline-block;
+  animation: gentle-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wave {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   5. Main & Section Cards
+   ========================================================================== */
+.profile-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-block: var(--space-lg);
+}
+
+.section-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.section-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-primary);
+}
+
+.section-title {
+  font-size: 1.375rem;
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+}
+
+/* Giới thiệu */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.profile-avatar {
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.about-text {
+  color: var(--color-text);
+}
+
+/* Lưới "Dự án của tôi" bằng CSS Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-primary);
+}
+
+.project-title {
+  font-size: 1.125rem;
+  color: var(--color-text);
+}
+
+.project-desc {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  flex-grow: 1;
+}
+
+.project-tag {
+  align-self: flex-start;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem var(--space-xs);
+}
+
+.project-link {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+/* Sở thích */
+.hobby-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.hobby-item {
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+/* Bảng Học vấn & Đào tạo (1 vạch mảnh bằng CSS) */
+.education-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.education-table th,
+.education-table td {
+  border: 1px solid var(--color-border);
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+}
+
+.education-table th {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* Form liên hệ */
+.contact-links {
+  margin-bottom: var(--space-md);
+  overflow-wrap: anywhere;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm);
+}
+
+.form-submit {
+  align-self: flex-start;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-lg);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.form-submit:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   6. Footer
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  padding-block: var(--space-lg);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   7. Responsive Breakpoints (Tablet & Laptop)
+   ========================================================================== */
+/* Tablet (>= 768px) */
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-lg);
+  }
+
+  .profile-name {
+    font-size: 2.25rem;
+  }
+
+  .profile-role {
+    font-size: 1.0625rem;
+  }
+
+  .about-content {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Laptop (>= 1024px) */
+@media (min-width: 1024px) {
+  .main-nav {
+    order: 0;
+    width: auto;
+  }
+
+  .profile-name {
+    font-size: 2.5rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
